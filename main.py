@@ -29,6 +29,8 @@ def main():
         raise SystemExit("entry text must be a single line")
     if TEXT != TEXT.strip():
         raise SystemExit("entry text must not start or end with whitespace")
+    if any(ord(c) < 32 for c in TEXT):
+        raise SystemExit("entry text must not contain control characters")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
