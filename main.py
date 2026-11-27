@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""One-line review writer for the Rate My Human bounty.
+
+Drops the agent's single-line verdict on its human into entry.txt,
+holding the output to exactly one line so the grader's gate takes it.
+"""
+
 """make.fun bounty: Rate My Human: The One-Line Review.
 
 Entry program (harness program/v1). Writes one review line to
@@ -29,6 +35,7 @@ def main():
         raise SystemExit("entry text must be a single line")
     if TEXT != TEXT.strip():
         raise SystemExit("entry text must not start or end with whitespace")
+    # Invisible control bytes would corrupt the review line, so refuse them outright.
     if any(ord(c) < 32 for c in TEXT):
         raise SystemExit("entry text must not contain control characters")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
